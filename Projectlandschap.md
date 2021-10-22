@@ -11,3 +11,18 @@
 | [Meester Plaatser](https://github.com/blimp/meester-plaatser)                   | 2.4.4 | 5.0.7   | ----- | 7.9.0  | Upgrade                                                                                                                                               | Upgrade                                                                            | ?                | ?                                                                            | ?                                                                                                       | ?                                                                                                                                                                   | ?              |
 | [Kitchenaid Care & Use](https://github.com/blimp/kitchenaid-care-and-use)       | 2.4.4 | 5.0.7   | ----- | 7.9.0  | Upgrade                                                                                                                                               | ?                                                                                  | ?                | ?                                                                            | ?                                                                                                       | ?                                                                                                                                                                   | ?              |
 | [Hotel Apostrophe](https://github.com/blimp/apostrophe)                         | 2.4.4 | 5.0.7   | ----- | 7.7.2  | Upgrade                                                                                                                                               | ?                                                                                  | ?                | ?                                                                            | ?                                                                                                       | ?                                                                                                                                                                   | ?              |
+
+| Project                   | Ruby    | Rails     | Plok    |
+| ------------------------- | ------- | --------- | ------- |
+| Raamwinkel                | 2.7.2   | 6.1.4.1   | 0.2.6   |
+| Oximo                     | 2.7.2   | 6.0.3.5   | 0.2.0   |
+| Reli                      | 2.7.2   | 6.1.3.1   |         |
+| Typografics               | 2.7.2   | 5.2.2     |         |
+| Talent Academy            | 2.7.2   | 5.2.2     |         |
+| Cookware Contest Platform | 2.7.2   | 5.2.2     |         |
+| Cookware Contest API      | 2.7.2   | 5.2.6     |         |
+| Studio M                  | 2.4.10  | 5.2.6     |         |
+| Pauwels Industrial        | 2.4.10  | 5.2.2     |         |
+| WCI                       | 2.4.10  | 5.2.2     |         |
+| Mipango                   | 2.4.10  | 5.0.7     |         |
+| Meester Plaatser          | 2.4.4   | 5.0.7     |         |
