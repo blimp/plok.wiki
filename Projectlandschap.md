@@ -1,5 +1,6 @@
 | Project                   | Ruby    | Rails     | Plok    |
 | ------------------------- | ------- | --------- | ------- |
+| 4Growth                   | 2.7.4   | 4.2.11.3  |         |
 | Raamwinkel                | 2.7.2   | 6.1.4.1   | 0.2.6   |
 | Oximo                     | 2.7.2   | 6.0.3.5   | 0.2.0   |
 | Reli                      | 2.7.2   | 6.1.3.1   |         |
@@ -12,6 +13,7 @@
 | WCI                       | 2.4.10  | 5.2.2     |         |
 | Mipango                   | 2.4.10  | 5.0.7     |         |
 | Meester Plaatser          | 2.4.4   | 5.0.7     |         |
+
 
 
 | Project                                                                         | Ruby  | Rails   | Plok  | Udongo | Queued Tasks                                                                                                                                          | Snippets                                                                           | Flexible Content | User / Admin                                                                 | EmailVars                                                                                               | Searchable                                                                                                                                                          | Log / Loggable |
