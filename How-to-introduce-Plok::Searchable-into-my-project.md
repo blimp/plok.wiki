@@ -34,7 +34,8 @@ end
   <%= text_field_tag :term, params[:term], class: 'form-control me-sm-2 no-focus', placeholder: t('b.search') %>
 <% end %>
 ```
-### 4. Copy missing Plok migrations and execute them to have access to SearchIndex and SearchModule.
+### 4. Copy and run missing Plok migrations
+These will provide you with access to to gain `SearchIndex` and `SearchModule`
 ```bash
 bin/rails plok_engine:install:migrations
 bin/rails db:migrate && bin/rails db:migrate RAILS_ENV=test
