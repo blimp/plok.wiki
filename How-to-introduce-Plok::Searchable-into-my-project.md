@@ -11,7 +11,7 @@ Adds functionality to make models searchable using configurable modules + indice
 //= require plok/searchable
 ```
 ### 2. Add a route + controller endpoint that can perform search queries
-- Add a query method that the backend can hit, and a route endpoint:
+Add a query method that the backend can hit, and a route endpoint:
 ```ruby
 # config/routes.rb
 namespace :backend do
