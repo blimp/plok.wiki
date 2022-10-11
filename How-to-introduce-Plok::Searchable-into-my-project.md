@@ -35,20 +35,23 @@ end
 <% end %>
 ```
 ### 4. Copy and run missing Plok migrations
-These will provide you with access to to gain `SearchIndex` and `SearchModule`
+This provides access to `SearchIndex` and `SearchModule`
 ```bash
 bin/rails plok_engine:install:migrations
 bin/rails db:migrate && bin/rails db:migrate RAILS_ENV=test
 ```
 
 ## Building results for search queries
-### Result objects
+### Add `Plok::Searchable` to a module
 #### TODO
 
-## (re)Building search indices
+### Build search indices
 ```bash
 bin/rails plok:search:rebuild_indices
 ```
+
+### Create result objects
+#### TODO
 
 ## Adding other search bars to a different namespace
 ### TODO
