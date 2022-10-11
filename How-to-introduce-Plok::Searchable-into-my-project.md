@@ -5,11 +5,17 @@ Adds functionality to make models searchable using configurable modules + indice
 
 ## Adding a search bar to the backend
 ### 1. Load in the necessary assets
-```.js
+```js
+// app/assets/javascripts/backend/application.js
 //= require jquery-ui/widgets/autocomplete
 //= require jquery-ui.autocomplete.html.js
 //= require plok/searchable
 ```
+```scss
+// app/assets/javascripts/backend/application.scss
+@import 'plok/autocomplete';
+```
+
 ### 2. Add a route + controller endpoint that can perform search queries
 Add a query method that the backend can hit, and a route endpoint:
 ```ruby
