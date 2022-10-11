@@ -42,6 +42,7 @@ bin/rails db:migrate && bin/rails db:migrate RAILS_ENV=test
 
 ## Building results for search queries
 ### Result objects
+#### TODO
 
 ## (re)Building search indices
 ```bash
