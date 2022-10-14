@@ -49,7 +49,37 @@ bin/rails db:migrate && bin/rails db:migrate RAILS_ENV=test
 
 ## Building results for search queries
 ### Add `Plok::Searchable` to a module
-#### TODO
+```ruby
+# app/models/article.rb
+class Article < ActiveRecord::Base
+  include Plok::Searchable
+  searchable_fields :title, :introduction
+end
+```
+The above will trigger an `after_save` hook on the model that will write a search index to the `search_indices` table.
+
+If you have more complex data that is not directly callable on the `Article` instance, you can override the `#save_search_index!` method in the model class. An example:
+```ruby
+class Article < ActiveRecord::Base
+  include Plok::Searchable
+  searchable_fields :title, :meta_description
+
+  def save_search_index!(key)
+    if key == :meta_description
+       meta.find_by(locale: 'nl').description
+    else
+      value = read_attribute(key) # Does not trigger any callbacks
+      return if value.blank?
+
+      # Replace existing indices, or create a new one.
+      index = search_indices.find_or_create_by!(locale: 'nl', name: key)
+      index.value = value
+      index.save!
+    end
+  end
+end
+```
+
 
 ### Build search indices
 ```bash
