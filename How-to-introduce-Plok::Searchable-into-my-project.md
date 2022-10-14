@@ -68,13 +68,7 @@ class Article < ActiveRecord::Base
     if key == :meta_description
        meta.find_by(locale: 'nl').description
     else
-      value = read_attribute(key) # Does not trigger any callbacks
-      return if value.blank?
-
-      # Replace existing indices, or create a new one.
-      index = search_indices.find_or_create_by!(locale: 'nl', name: key)
-      index.value = value
-      index.save!
+      save_index!(key) # The built-in default for saving indices.
     end
   end
 end
