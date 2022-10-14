@@ -66,7 +66,7 @@ class Article < ActiveRecord::Base
 
   def save_search_index!(key)
     if key == :meta_description
-       meta.find_by(locale: 'nl').description
+      save_index!(key, value: meta.find_by(locale: 'nl').description)
     else
       save_index!(key) # The built-in default for saving indices.
     end
