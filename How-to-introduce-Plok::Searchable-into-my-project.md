@@ -76,6 +76,7 @@ end
 
 
 ### Build search indices
+Deletes all current indices, and rebuilds the entire cache based on all `SearchModule` records.
 ```bash
 bin/rails plok:search:rebuild_indices
 ```
