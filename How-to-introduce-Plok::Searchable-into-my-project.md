@@ -81,7 +81,30 @@ bin/rails plok:search:rebuild_indices
 ```
 
 ### Create result objects
-#### TODO
+A result object represents one result in the autocomplete. It requires two things: Markup, and a little pseudo-controller class to provide and format its data:
+```ruby
+# lib/plok/search/result_objects/backend/article.rb
+class Plok::Search::ResultObjects::Backend::Article < Plok::Search::ResultObjects::Base
+  # Check Plok::Search::ResultObjects::Base to see which methods you can override here.
+  def url
+    # #search_context is always available. For this example, it will
+    # be an instance of Plok::Search::Backend.
+    # #searchable is the Article record instance.
+    search_context.controller.edit_backend_article_path(searchable)
+  end
+end
+
+```
+
+```html
+<!-- app/views/backend/search/_article.html.erb -->
+<!-- The searchable object (article) is always available by its snakecased name. -->
+Artikel: <%= article.title %>
+<br>
+<small class="text-muted">
+  <%= truncate(article.introduction.html_safe, length: 50) %>
+</small>
+```
 
 ## Adding other search bars to a different namespace
 ### TODO
