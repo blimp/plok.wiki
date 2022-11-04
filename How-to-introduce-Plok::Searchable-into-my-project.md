@@ -29,7 +29,22 @@ end
 # app/controllers/backend/search_controller.rb
 class Backend::SearchController
   def query
-    render json: Plok::Search::Backend.new(params[:term], controller: self).search
+    render json: Plok::Search::Backend
+      .new(params[:term], namespace: 'backend', controller: self)
+      .search
+      .take(10)
+  end
+end
+```
+You can also provide a list of modules to search in (provided they are searchable):
+```ruby
+# app/controllers/backend/search_controller.rb
+class Backend::SearchController
+  def query
+    render json: Plok::Search::Backend
+      .new(params[:term], namespace: 'backend', controller: self)
+      .search(modules: %w[Article Property])
+      .take(10)
   end
 end
 ```
@@ -106,6 +121,3 @@ Artikel: <%= article.title %>
   <%= truncate(article.introduction.html_safe, length: 50) %>
 </small>
 ```
-
-## Adding other search bars to a different namespace
-### TODO
