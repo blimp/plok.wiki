@@ -70,7 +70,7 @@ bin/rails db:migrate && bin/rails db:migrate RAILS_ENV=test
 # app/models/article.rb
 class Article < ActiveRecord::Base
   include Plok::Searchable
-  searchable_fields :title, :introduction
+  plok_searchable namespace: :backend, fields: [:title, :introduction]
 end
 ```
 The above will trigger an `after_save` hook on the model that will write a search index to the `search_indices` table.
