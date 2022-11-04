@@ -16,7 +16,13 @@ Adds functionality to make models searchable using configurable modules + indice
 @import 'plok/autocomplete';
 ```
 
-### 2. Add a route + controller endpoint that can perform search queries
+### 2. Generate the backend search class
+This will provide you with `Plok::Search::Backend`.
+```bash
+bin/rails g plok:search:class --namespace backend
+```
+
+### 3. Add a route + controller endpoint that can perform search queries
 Add a query method that the backend can hit, and a route endpoint:
 ```ruby
 # config/routes.rb
@@ -50,14 +56,15 @@ class Backend::SearchController
 end
 ```
 
-### 3. Add markup for the search bar
+### 4. Add markup for the search bar
 You can make a form searchable by adding a `data-plok-searchable="true"` to a `<form>` element.
 ```html
 <%= form_tag backend_search_path, method: :get, class: 'form-inline', data: { plok_searchable: true } do %>
   <%= text_field_tag :term, params[:term], class: 'form-control me-sm-2 no-focus', placeholder: t('b.search') %>
 <% end %>
 ```
-### 4. Copy and run missing Plok migrations
+
+### 5. Copy and run missing Plok migrations
 This provides access to `SearchIndex` and `SearchModule`
 ```bash
 bin/rails plok_engine:install:migrations
@@ -66,6 +73,7 @@ bin/rails db:migrate && bin/rails db:migrate RAILS_ENV=test
 
 ## Building results for search queries
 ### Add `Plok::Searchable` to a module
+The `namespace` is like a category that you need to define when calling instances of `Plok::Search::Base`. In this case
 ```ruby
 # app/models/article.rb
 class Article < ActiveRecord::Base
@@ -95,6 +103,10 @@ end
 Deletes all current indices, and rebuilds the entire cache based on all `SearchModule` records.
 ```bash
 bin/rails plok:search:rebuild_indices
+```
+You can also pass a comma-separated list of modules to rebuild only those:
+```bash
+bin/rails plok:search:rebuild_indices modules=Article,Property
 ```
 
 ### Create result objects
