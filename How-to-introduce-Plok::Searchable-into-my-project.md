@@ -36,6 +36,7 @@ class Backend::SearchController
   end
 end
 ```
+
 You can also provide a list of modules to search in (provided they are searchable):
 ```ruby
 # app/controllers/backend/search_controller.rb
@@ -50,8 +51,9 @@ end
 ```
 
 ### 3. Add markup for the search bar
+You can make a form searchable by adding a `data-plok-searchable="true"` to a `<form>` element.
 ```html
-<%= form_tag backend_search_path, method: :get, id: 'search', class: 'form-inline' do %>
+<%= form_tag backend_search_path, method: :get, class: 'form-inline', data: { plok_searchable: true } do %>
   <%= text_field_tag :term, params[:term], class: 'form-control me-sm-2 no-focus', placeholder: t('b.search') %>
 <% end %>
 ```
