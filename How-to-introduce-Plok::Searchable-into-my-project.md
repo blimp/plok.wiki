@@ -75,18 +75,17 @@ end
 ```
 The above will trigger an `after_save` hook on the model that will write a search index to the `search_indices` table.
 
-If you have more complex data that is not directly callable on the `Article` instance, you can override the `#save_search_index!` method in the model class. An example:
+If you have more complex data that is not directly callable on the `Article` instance, you can define the missing method in the model class. An example:
 ```ruby
 class Article < ActiveRecord::Base
   include Plok::Searchable
-  searchable_fields :title, :meta_description
+  plok_searchable namespace: :backend, fields: [:title, :meta_description]
 
-  def save_search_index!(key)
-    if key == :meta_description
-      save_index!(key, value: meta.find_by(locale: 'nl').description)
-    else
-      save_index!(key) # The built-in default for saving indices.
-    end
+  # Plok will check if #meta_description is a DB column for this model.
+  # If not, it will pick up on this method to retrieve the value for the
+  # index it's trying to save.
+  def meta_description
+    meta.find_by(locale: 'nl').description)
   end
 end
 ```
