@@ -18,7 +18,9 @@ The `Plok::Searchable` makes models searchable by caching data from them into Se
 ### 2. Generate the backend search class
 This will provide you with `Plok::Search::Backend`.
 ```bash
-bin/rails g plok:search:class --namespace backend
+$ bin/rails g plok:search:class --namespace backend
+    create  lib/plok/search/backend.rb
+    create  spec/lib/plok/search/backend_spec.rb
 ```
 
 ### 3. Add a route + controller endpoint that can perform search queries
@@ -108,28 +110,12 @@ You can also pass a comma-separated list of modules to rebuild only those:
 bin/rails plok:search:rebuild_indices modules=Article,Property
 ```
 
-### Create result objects
-A result object represents one result in the autocomplete. It requires two things: Markup, and a little pseudo-controller class to provide and format its data:
-```ruby
-# lib/plok/search/result_objects/backend/article.rb
-class Plok::Search::ResultObjects::Backend::Article < Plok::Search::ResultObjects::Base
-  # Check Plok::Search::ResultObjects::Base to see which methods you can override here.
-  def url
-    # #search_context is always available. For this example, it will
-    # be an instance of Plok::Search::Backend.
-    # #searchable is the Article record instance.
-    search_context.controller.edit_backend_article_path(searchable)
-  end
-end
+### Generating result objects
+A result object represents one result in the autocomplete. It requires two things: Markup, and a little pseudo-controller class to provide and format its data. 
 
-```
-
-```html
-<!-- app/views/backend/search/_article.html.erb -->
-<!-- The searchable object (article) is always available by its snakecased name. -->
-Artikel: <%= article.title %>
-<br>
-<small class="text-muted">
-  <%= truncate(article.introduction.html_safe, length: 50) %>
-</small>
+Both are created for you when you use the result object generator:
+```bash
+$ bin/rails g plok:search:result_object --namespace backend --name user
+    create  lib/plok/search/result_objects/backend/user.rb
+    create  app/views/plok/search/result_objects/backend/_user.html.erb
 ```
