@@ -97,7 +97,7 @@ class Article < ActiveRecord::Base
 end
 ```
 
-If you only want to save an index under certain conditions, you can use the optional `conditions` parameter to pass an array of methods that will be evaluated by `Enumerator#all?`:
+If you only want to save an index under certain conditions, you can use the optional `conditions` parameter to pass an array of instance methods. They will be called on the model and will be evaluated by `Enumerator#all?`:
 ```ruby
 class Article < ActiveRecord::Base
   include Plok::Searchable
