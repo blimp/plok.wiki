@@ -104,6 +104,7 @@ class Article < ActiveRecord::Base
   plok_searchable namespace: 'backend',
     fields: [:project_code, :invoice_address, :delivery_address],
     conditions: [:active?]
+end
 ```
 Note that if `#active?` wouldn't exist on the model in the example above, you can just define it.
 
@@ -117,6 +118,7 @@ class Article < ActiveRecord::Base
   def active?
     all_the_kings_horses? && all_the_kings_men?
   end
+end
 ```
 
 ### Build search indices
