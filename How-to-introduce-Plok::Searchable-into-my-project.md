@@ -97,6 +97,27 @@ class Article < ActiveRecord::Base
 end
 ```
 
+If you only want to save an index under certain conditions, you can use the optional `conditions` parameter to pass an array of methods that will be evaluated by `Enumerator#all?`:
+```ruby
+class Article < ActiveRecord::Base
+  include Plok::Searchable
+  plok_searchable namespace: 'backend',
+    fields: [:project_code, :invoice_address, :delivery_address],
+    conditions: [:active?]
+```
+Note that if `#active?` wouldn't exist on the model in the example above, you can just define it.
+
+```ruby
+class Article < ActiveRecord::Base
+  include Plok::Searchable
+  plok_searchable namespace: 'backend',
+    fields: [:project_code, :invoice_address, :delivery_address],
+    conditions: [:active?]
+
+  def active?
+    all_the_kings_horses? && all_the_kings_men?
+  end
+```
 
 ### Build search indices
 Deletes all current indices, and rebuilds the entire cache based on all `SearchModule` records.
