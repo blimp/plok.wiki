@@ -1,5 +1,3 @@
-# How to introduce Plok::Searchable into my project
-
 The `Plok::Searchable` makes models searchable by caching data from them into SearchIndex records. This page will help you provide the markup and controller endpoint to provide a form with an autocomplete to search those index records.
 
 ## Adding a search bar to the backend
