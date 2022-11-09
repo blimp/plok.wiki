@@ -101,9 +101,7 @@ If you only want to save an index under certain conditions, you can use the opti
 ```ruby
 class Article < ActiveRecord::Base
   include Plok::Searchable
-  plok_searchable namespace: 'backend',
-    fields: [:project_code, :invoice_address, :delivery_address],
-    conditions: [:active?]
+  plok_searchable namespace: :backend, fields: [:title], conditions: [:active?]
 end
 ```
 Note that if `#active?` wouldn't exist on the model in the example above, you can just define it.
@@ -111,9 +109,7 @@ Note that if `#active?` wouldn't exist on the model in the example above, you ca
 ```ruby
 class Article < ActiveRecord::Base
   include Plok::Searchable
-  plok_searchable namespace: 'backend',
-    fields: [:project_code, :invoice_address, :delivery_address],
-    conditions: [:active?]
+  plok_searchable namespace: :backend, fields: [:title], conditions: [:active?]
 
   def active?
     all_the_kings_horses? && all_the_kings_men?
